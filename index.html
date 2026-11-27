@@ -49,7 +49,7 @@ out+='<div class="card top"><h3><span class="badge">'+s[1]+'</span> <span class=
 document.getElementById('groups').innerHTML=out;
 var U={};ST.forEach(function(s){s.std.e.forEach(function(i){U[i]=(U[i]||0)+1})});
 var di=Object.keys(U).map(Number).filter(function(i){return U[i]<4});var al=Object.keys(U).filter(function(i){return U[i]===4}).length;
-var ch='<div class="card"><h3>4グループの比較</h3><p class="note">4グループすべてが除外している項目は '+al+' 個です。下の表は、グループによって違う項目だけを示しています（●＝除外、－＝除外しない）。</p><table><thead><tr><th>地域・国</th>'+ST.map(function(s){return '<th>'+s.name+'<br><small>'+s.n+'件・'+s.std.e.length+'項目</small></th>'}).join('')+'</tr></thead><tbody>';
-GN.forEach(function(gn){var l=di.filter(function(i){return I[i].g===gn[0]});if(!l.length)return;ch+='<tr><td colspan="5" class="gr">'+gn[1]+'</td></tr>';l.forEach(function(i){ch+='<tr><td>'+chip(i)+'</td>'+ST.map(function(s){return '<td class="m">'+(s.std.e.indexOf(i)>=0?'●':'－')+'</td>'}).join('')+'</tr>'})});
+var ch='<div class="card"><h3>4グループの比較</h3><p class="note">4グループすべてが除外している項目は '+al+' 個です。下の表は、グループによって違う項目だけを示しています（○＝送れる、×＝送れない）。</p><table><thead><tr><th>地域・国</th>'+ST.map(function(s){return '<th>'+s.name+'<br><small>'+s.n+'件・'+s.std.e.length+'項目</small></th>'}).join('')+'</tr></thead><tbody>';
+GN.forEach(function(gn){var l=di.filter(function(i){return I[i].g===gn[0]});if(!l.length)return;ch+='<tr><td colspan="5" class="gr">'+gn[1]+'</td></tr>';l.forEach(function(i){ch+='<tr><td>'+chip(i)+'</td>'+ST.map(function(s){return '<td class="m">'+(s.std.e.indexOf(i)>=0?'<span style="color:#c0392b;font-weight:bold">×</span>':'<span style="color:#1e8449;font-weight:bold">○</span>')+'</td>'}).join('')+'</tr>'})});
 document.getElementById('cmp').innerHTML=ch+'</tbody></table></div>';
 </script></body></html>
